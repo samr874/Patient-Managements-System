@@ -1,88 +1,91 @@
 package com.patientmanagementsystem.entity;
 
 import java.util.Collection;
-
+import java.util.Collections;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Data
-@Table(name = "users") 
-@Builder
-public class User implements UserDetails{	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long id;
-	
-	
-	@JoinColumn(unique = true)
-	private String username;
-	private String password;
-	
+@Table(name = "users")
+public class User implements UserDetails {
 
-	public User() {
-		super();
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-	public User(String username, String password) {
-		
-		this.username = username;
-		this.password = password;
-	}
+    private String username;
+    private String password;
 
-	@Override
-	public Collection<? extends GrantedAuthority> getAuthorities() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    // --- CONSTRUCTORS ---
+    // A no-argument constructor is required by JPA
+    public User() {
+    }
 
-	@Override
-	public String getPassword() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    // A constructor for creating a new user
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
 
-	@Override
-	public String getUsername() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
-	public Long getId() {
-		return id;
-	}
+    // --- GETTERS AND SETTERS ---
+    public Long getId() {
+        return id;
+    }
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setUsername(String username) {
-		this.username = username;
-	}
+    // THIS IS THE MOST IMPORTANT PART:
+    // These methods MUST return the actual field values, not null.
+    @Override
+    public String getUsername() {
+        return this.username;
+    }
 
-	public void setPassword(String password) {
-		this.password = password;
-	}
-	
-	
-	
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
+    @Override
+    public String getPassword() {
+        return this.password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+
+    // --- UserDetails METHODS ---
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return Collections.emptyList();
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
 }
