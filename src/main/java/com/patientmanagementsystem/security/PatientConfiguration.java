@@ -17,22 +17,13 @@ public class PatientConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            // Disable CSRF protection for stateless APIs
-            .csrf(csrf -> csrf.disable())
-
-            // Tell Spring Security not to manage sessions
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-
-            // Set up authorization rules
-            .authorizeHttpRequests(auth -> auth
-                // Allow public access to all endpoints under /auth/
-                .requestMatchers("/auth/**").permitAll()
-                // Require authentication for any other request
-                .anyRequest().authenticated()
-            );
-
-        return http.build();
+    	http.csrf().disable()
+        .authorizeHttpRequests()
+        .requestMatchers("/public/**").permitAll()
+        .anyRequest().authenticated()
+        .and()
+        .httpBasic(); // or formLogin()
+    return http.build();
     }
 
     @Bean
