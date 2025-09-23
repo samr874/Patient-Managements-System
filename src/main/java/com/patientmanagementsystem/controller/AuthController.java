@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.patientmanagementsystem.dto.LoginRequest;
 import com.patientmanagementsystem.dto.LoginResponse;
+import com.patientmanagementsystem.dto.SignupResponse;
 import com.patientmanagementsystem.security.AuthService;
 import com.patientmanagementsystem.security.CustomUserDetailsService;
 
@@ -28,7 +29,14 @@ public class AuthController {
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> loginUser(@RequestBody LoginRequest loginRequest)
 	{
-		return ResponseEntity.ok(authService.);
+		return ResponseEntity.ok(authService.login(loginRequest));
+		
+	}
+	
+	@PostMapping("/signup")
+	public ResponseEntity<SignupResponse> signUp(@RequestBody LoginRequest loginRequest)
+	{
+		return ResponseEntity.ok(authService.signup(loginRequest));
 		
 	}
 	
